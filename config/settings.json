@@ -147,7 +147,7 @@
     "typescript-lsp@claude-plugins-official": true,
     "pyright-lsp@claude-plugins-official": true,
     "firecrawl@anthropic-plugin-directory": true,
-    "superpowers@superpowers-marketplace": true,
+    "jelly-harness@jelly-harness": true,
     "workflow-latency@workflow-latency": true
   },
   "extraKnownMarketplaces": {
@@ -192,12 +192,6 @@
       "source": {
         "source": "git",
         "url": "https://github.com/fivetaku/gptaku_plugins.git"
-      }
-    },
-    "superpowers-marketplace": {
-      "source": {
-        "source": "github",
-        "repo": "obra/superpowers-marketplace"
       }
     },
     "workflow-latency": {

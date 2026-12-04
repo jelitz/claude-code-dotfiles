@@ -156,11 +156,11 @@
       "description": "Firecrawl CLI 기반 스크랩·크롤·검색 스킬 — JS 렌더링·차단 페이지 담당 (web-research 체인 2순위). firecrawl-cli 전역 설치와 로그인 필요"
     },
     {
-      "id": "superpowers@superpowers-marketplace",
-      "marketplace": "superpowers-marketplace",
-      "name": "superpowers",
+      "id": "jelly-harness@jelly-harness",
+      "marketplace": "jelly-harness",
+      "name": "jelly-harness",
       "enabled": true,
-      "description": "브레인스토밍·계획·TDD·디버깅·코드 리뷰 개발 워크플로 스킬 — CLAUDE.md '하네스 우선순위' 절이 우선"
+      "description": "superpowers 개인 포크(jelitz/jelly-harness) — 브레인스토밍·계획을 SDD 문서 절차로 바꿨고 TDD·디버깅·코드 리뷰 스킬은 upstream 그대로. 스킬 접두어는 superpowers:, CLAUDE.md '하네스 우선순위' 절이 우선"
     }
   ]
 }

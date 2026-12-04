@@ -2,6 +2,33 @@
 
 버전은 스냅샷 날짜(`vYYYY.MM.DD`)입니다. 같은 날 두 번째 릴리스부터는 `.2`, `.3`을 붙입니다.
 
+## v2026.12.05 (2026-12-05)
+
+superpowers 플러그인을 개인 포크인 jelly-harness로 바꿨습니다. jelly-harness는 obra/superpowers 7.0.2를 바탕으로 brainstorming과 writing-plans 두 스킬만 SDD 문서 절차에 맞게 고친 것입니다. 플러그인 내부 이름이 `superpowers` 그대로라서 스킬은 지금처럼 `superpowers:brainstorming` 같은 이름으로 부릅니다.
+
+### 플러그인
+
+- **`superpowers@superpowers-marketplace`를 `jelly-harness@jelly-harness`로 바꿨습니다.** jelly-harness는 GitHub 주소가 아니라 `~/jelly-harness` 로컬 클론을 마켓플레이스로 추가해 설치합니다. GitHub 주소로 설치하면 매니페스트 버전이 바뀔 때까지 처음 받은 복사본을 계속 쓰기 때문에 포크에서 고친 스킬이 반영되지 않습니다.
+- **원본 superpowers는 지워야 합니다.** 이름이 같은 플러그인 둘이 켜져 있으면 한쪽의 훅만 등록됩니다. `settings.json`과 `plugins/` 스냅샷에서 `superpowers-marketplace`를 뺐습니다.
+
+### setup 스크립트
+
+- **`setup.sh`와 `setup.ps1`이 jelly-harness를 설치합니다.** `~/jelly-harness`가 없으면 클론하고 원본 superpowers 플러그인과 마켓플레이스가 있으면 지운 뒤, 로컬 클론을 마켓플레이스로 등록해 설치합니다. 원본 superpowers를 쓰던 PC도 스크립트를 다시 돌리면 jelly-harness로 바뀝니다.
+
+### CLAUDE.md
+
+- **「하네스 우선순위」를 포크에 맞게 줄였습니다.** 크기 판정, 질문 도구 인터뷰, 허락 없는 탐색, requirements → design 분리 승인, `tasks.md` 저장, `/clear` 제안은 이제 포크의 스킬이 담습니다. 이 내용을 다시 적던 세 줄을 한 줄로 합쳤습니다.
+- **포크와 충돌하던 규칙을 지웠습니다.** 계획 머리의 "REQUIRED SUB-SKILL" 줄을 바꾸라던 규칙은 포크가 그 줄을 없애고 「구현 안내」 줄을 넣었기 때문에 지웠습니다. builder check가 돌았으면 requirements 교차 검토를 생략한다는 조건도 포크에 builder check가 없어 지웠습니다.
+
+### 스킬
+
+- **`writing-sdd-blueprints`의 `tasks.md` 설명에 과제 제목 형식을 넣었습니다.** 과제 제목은 `### Task N: 이름`으로 쓰고 끝나면 제목 끝에 ✅를 붙입니다. superpowers 실행 스킬은 이 형식만 과제로 읽고 `T1` 같은 표기는 읽지 못합니다.
+- **superpowers 대응표를 정리했습니다.** 포크가 이미 처리하는 행(설계 문서 분리, REQUIRED SUB-SKILL 줄, Execution Handoff)과 builder check 행을 지우고 포크가 담지 않은 대응만 남겼습니다.
+
+### README
+
+- **버전 배지를 v2026.12.05로 올리고 플러그인 표와 수동 설치 절차를 jelly-harness 기준으로 고쳤습니다.**
+
 ## v2026.11.10 (2026-11-10)
 
 Workflow를 항상 켜 두던 설정을 끄고 위임 수단을 과업 형태에 맞춰 고르도록 CLAUDE.md 규칙을 바꿨습니다. 이전 판은 독립 작업이 3개 이상이면 Workflow를 쓰게 했고 `ultracode`를 새 세션마다 켰습니다. 최근 실행 기록을 보니 Workflow가 뜨는 판단은 대체로 맞았지만 한번 뜬 Workflow의 에이전트 수와 반복 루프를 제한하는 장치가 없었습니다. 복원한 뒤 Workflow가 필요하면 프롬프트에 `ultracode`를 적거나 `/effort ultracode`로 그 세션만 켭니다.

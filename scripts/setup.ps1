@@ -115,12 +115,22 @@ if (-not $claudeCmd) {
 # 실사용 마켓플레이스 — `claude plugin marketplace add <source>` (인자 하나)
 # anthropic-plugin-directory 는 내장. claude-plugins-official 은 Claude Code를
 # 한 번도 실행하지 않은 상태에서는 등록돼 있지 않으므로 명시적으로 추가한다.
+# jelly-harness(superpowers 개인 포크)는 로컬 클론을 마켓플레이스로 쓴다.
+# GitHub 주소로 설치하면 매니페스트 버전이 바뀔 때까지 첫 복사본을 계속 써서 포크 수정이 반영되지 않는다.
+$jellyDir = Join-Path $HOME "jelly-harness"
+if (-not (Test-Path (Join-Path $jellyDir ".git"))) {
+    git clone -q https://github.com/jelitz/jelly-harness.git $jellyDir
+}
+# 이름이 같은 superpowers 둘이 켜지면 한쪽 훅만 등록되므로 원본 설치본을 지운다
+claude plugin uninstall superpowers@superpowers-marketplace *> $null
+claude plugin marketplace remove superpowers-marketplace *> $null
+
 $marketplaces = @(
     "anthropics/claude-plugins-official",
     "anthropics/skills",
     "openai/codex-plugin-cc",
     "https://github.com/fivetaku/gptaku_plugins.git",
-    "obra/superpowers-marketplace"
+    $jellyDir
 )
 # 등록만 해둔 옵션 마켓플레이스 (필요 시 주석 해제)
 # $marketplaces += @(
@@ -157,7 +167,7 @@ $plugins = @(
     "pyright-lsp@claude-plugins-official",
     "insane-search@gptaku-plugins",
     "firecrawl@anthropic-plugin-directory",
-    "superpowers@superpowers-marketplace"
+    "jelly-harness@jelly-harness"
 )
 foreach ($plugin in $plugins) {
     claude plugin install $plugin *> $null

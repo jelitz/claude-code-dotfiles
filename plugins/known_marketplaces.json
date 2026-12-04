@@ -79,11 +79,11 @@
       "description": "Anthropic 플러그인 디렉터리 (CC 내장, 별도 add 불필요) — firecrawl 제공"
     },
     {
-      "id": "superpowers-marketplace",
-      "source": "github",
-      "repo": "obra/superpowers-marketplace",
+      "id": "jelly-harness",
+      "source": "directory",
+      "repo": "jelitz/jelly-harness",
       "usage": "active",
-      "description": "superpowers 공식 마켓플레이스"
+      "description": "superpowers 개인 포크 — ~/jelly-harness 로컬 클론을 마켓플레이스로 추가(GitHub 주소로 설치하면 포크 수정이 반영되지 않음)"
     },
     {
       "id": "google-labs-code-stitch-skills",

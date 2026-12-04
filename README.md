@@ -1,6 +1,6 @@
 # claude-code-dotfiles
 
-[![version](https://img.shields.io/badge/version-v2026.11.10-blue)](https://github.com/jelitz/claude-code-dotfiles/releases)
+[![version](https://img.shields.io/badge/version-v2026.12.05-blue)](https://github.com/jelitz/claude-code-dotfiles/releases)
 ![Claude Code](https://img.shields.io/badge/Claude_Code-2.1.322-d97757)
 ![platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20WSL-555)
 ![license](https://img.shields.io/badge/license-MIT-green)
@@ -246,7 +246,7 @@ pup 버전을 올린 뒤 같은 명령을 다시 실행하면 스킬·에이전�
 | [`typescript-lsp`](https://github.com/anthropics/claude-plugins-official) | claude-plugins-official | TypeScript 언어 서버(LSP) 연동 — 정의 이동·진단 |
 | [`pyright-lsp`](https://github.com/anthropics/claude-plugins-official) | claude-plugins-official | Python(pyright) 언어 서버(LSP) 연동 — 정의 이동·타입 진단 |
 | [`firecrawl`](https://docs.firecrawl.dev/sdks/cli) | anthropic-plugin-directory | Firecrawl CLI 기반 스크랩·크롤·검색 스킬. `web-research` 스킬에서 JS 렌더링·차단 페이지를 맡는 2순위 도구. Firecrawl CLI 설치와 로그인이 필요(전제 조건 참고) |
-| [`superpowers`](https://github.com/obra/superpowers) | superpowers-marketplace | 브레인스토밍·계획·TDD·디버깅·코드 리뷰 개발 워크플로 스킬. 이 스킬들과 CLAUDE.md가 어긋나면 CLAUDE.md의 "하네스 우선순위" 절을 따름 |
+| [`jelly-harness`](https://github.com/jelitz/jelly-harness) | jelly-harness | superpowers 개인 포크. 브레인스토밍·계획을 SDD 문서 절차(requirements → design → tasks)로 바꿨고 TDD·디버깅·코드 리뷰 스킬은 upstream 그대로. 스킬 이름은 `superpowers:` 그대로이고 이 스킬들과 CLAUDE.md가 어긋나면 CLAUDE.md의 "하네스 우선순위" 절을 따름 |
 
 #### 설치되어 있지만 비활성 (`enabled: false`)
 
@@ -262,7 +262,7 @@ pup 버전을 올린 뒤 같은 명령을 다시 실행하면 스킬·에이전�
 | [`skill-creator`](https://github.com/anthropics/claude-plugins-official) | claude-plugins-official | 스킬 작성·평가 헬퍼 — 현재 꺼둠 |
 | [`stitch-build`·`stitch-design`·`stitch-utilities`](https://github.com/google-labs-code/stitch-skills) | google-labs-code-stitch-skills | Google Stitch 디자인 스킬 3종 — 현재 꺼둠 |
 
-> `superpowers`는 claude-plugins-official 판에서 superpowers-marketplace 판으로 바꿔 설치했습니다. 이전 스냅샷에 있던 `ui-ux-pro-max`, `notion`, `claude-code-setup`, `playground`, `exa-core` 는 현재 설치되어 있지 않습니다. 로컬 폴더를 마켓플레이스로 쓰는 플러그인과 claude.ai에서 동기화되는 플러그인은 이 머신에서만 의미가 있어 기록하지 않습니다.
+> `superpowers`는 v2026.12.05에서 개인 포크 `jelly-harness`로 바꿨습니다. 이전 스냅샷에 있던 `ui-ux-pro-max`, `notion`, `claude-code-setup`, `playground`, `exa-core` 는 현재 설치되어 있지 않습니다. 로컬 폴더를 마켓플레이스로 쓰는 플러그인과 claude.ai에서 동기화되는 플러그인은 이 머신에서만 의미가 있어 기록하지 않습니다. 예외는 `jelly-harness`입니다. 포크에서 고친 스킬이 바로 반영되도록 `~/jelly-harness` 로컬 클론을 마켓플레이스로 쓰고 setup 스크립트가 클론과 등록을 맡습니다.
 
 마켓플레이스는 `plugins/known_marketplaces.json` 에 **실사용(active) / 등록만(registered-only)** 으로 구분 기록되어 있습니다. 등록만 해둔 곳(ui-ux-pro-max-skill, google-labs-code-stitch-skills, exa-skills, Claudest, ecc, agent-browser, claude-for-financial-services)은 setup 스크립트에서 주석 처리되어 있으며 필요 시 해제하면 됩니다.
 
@@ -281,7 +281,7 @@ pup 버전을 올린 뒤 같은 명령을 다시 실행하면 스킬·에이전�
 | `web-research` | 웹 검색·fetch 도구 선택표 — 상황별로 Exa·Firecrawl·WebSearch/WebFetch·insane-search 중 무엇을 쓸지와, 틀리기 쉬운 기본값(Exa fetch 3,000자 제한, Firecrawl 2일 캐시 등)만 담음. 명령 상세는 각 도구 스키마와 firecrawl 플러그인 스킬에 맡김 |
 | `browser-automation` | 브라우저 자동화 도구 3종(Aside CLI·claude-in-chrome·Playwright MCP) 선택 기준과 도구별 함정·우회법, 실측 근거는 `evidence.md` (CLAUDE.md에서 이관). Aside 설치 시 자동 생성되는 `aside-browser` 스킬과 함께 동작 |
 | `web-ux-sweep` | 실행 중인 웹 앱을 직접 눌러 보며 UX·동작 결함(누른 항목과 열린 화면이 다름, 화면마다 값이 다름, 새로고침하면 선택이 사라짐 등)을 찾는 읽기 전용 감사. 결함 렌즈·제외 목록·증거 규칙만 더하고, `dogfood`(agent-browser)나 `ux-audit`(jezweb/claude-skills) 스킬이 설치돼 있으면 그쪽에 위임하며 없으면 `browser-automation` 기준으로 직접 수행한다. 코드 수정·자동 수정은 하지 않는다 |
-| `writing-sdd-blueprints` | 큰 기능의 기획 문서 레이아웃(Kiro 스타일 SDD) — `docs/steering/` 3개와 `docs/specs/{feature}/`의 requirements → design → tasks → implemented, EARS 승인기준, 단계별 승인 게이트, superpowers brainstorming·writing-plans·subagent-driven-development 산출물과의 대응표, 에픽 분할용 roadmap.md 관례. 글로벌 CLAUDE.md의 SDD 절을 `sdd` 스킬로 옮긴 것(v2026.10.11.4)을 v2026.10.12에서 이 이름으로 바꾸고 github/spec-kit 비교로 Assumptions·Complexity Tracking·추가 전용 tasks·roadmap을 보강 |
+| `writing-sdd-blueprints` | 큰 기능의 기획 문서 레이아웃(Kiro 스타일 SDD) — `docs/steering/` 3개와 `docs/specs/{feature}/`의 requirements → design → tasks → implemented, EARS 승인기준, 단계별 승인 게이트, superpowers(jelly-harness 포크) 산출물과의 대응표, `### Task N:` 과제 제목 형식, 에픽 분할용 roadmap.md 관례. 글로벌 CLAUDE.md의 SDD 절을 `sdd` 스킬로 옮긴 것(v2026.10.11.4)을 v2026.10.12에서 이 이름으로 바꾸고 github/spec-kit 비교로 Assumptions·Complexity Tracking·추가 전용 tasks·roadmap을 보강 |
 
 `dadeumi`(남이 읽을 글을 쓰기 전에 거치는 흐름 — 문서 유형 → 정보 구조 → AI 말투 제거 → 문장 다듬기)는 v2026.10.14부터 이 목록에 없습니다. 플러그인 `dadeumi@dadeumi`로 설치합니다. 마켓플레이스 [jelitz/dadeumi-korean-writing](https://github.com/jelitz/dadeumi-korean-writing)이 `settings.json`의 `extraKnownMarketplaces`에 `autoUpdate: true`로 등록돼 있어 세션을 시작할 때 자동으로 받습니다. 새 PC에서는 첫 세션이 마켓플레이스를 등록하고 둘째 세션이 플러그인을 설치하므로 셋째 세션부터 쓸 수 있습니다(2026-10-14 headless 세션으로 확인). 스킬 이름은 `dadeumi:dadeumi`가 되고 `dadeumi-gate` 훅은 이 이름도 인식합니다. 예전 setup이 복사해 둔 `~/.claude/skills/dadeumi/`가 남아 있으면 스킬이 두 벌로 잡히므로 setup 스크립트가 그 경로 하나만 지우고 지운 경로를 출력합니다. setup 스크립트가 파일을 지우는 단계는 이것 하나뿐입니다.
 
@@ -457,7 +457,8 @@ claude plugin marketplace add anthropics/claude-plugins-official
 claude plugin marketplace add anthropics/skills
 claude plugin marketplace add openai/codex-plugin-cc
 claude plugin marketplace add https://github.com/fivetaku/gptaku_plugins.git
-claude plugin marketplace add obra/superpowers-marketplace
+git clone https://github.com/jelitz/jelly-harness.git "$HOME/jelly-harness"   # superpowers 개인 포크 — 로컬 클론을 마켓플레이스로 쓴다
+claude plugin marketplace add "$HOME/jelly-harness"
 
 # 4. 플러그인 설치 (활성화 대상)
 claude plugin install codex@openai-codex
@@ -471,7 +472,7 @@ claude plugin install typescript-lsp@claude-plugins-official
 claude plugin install pyright-lsp@claude-plugins-official
 claude plugin install insane-search@gptaku-plugins
 claude plugin install firecrawl@anthropic-plugin-directory
-claude plugin install superpowers@superpowers-marketplace
+claude plugin install jelly-harness@jelly-harness
 
 # 5. Exa MCP (user 스코프) — web-research 스킬의 1순위 검색 도구
 claude mcp add --transport http -s user exa "https://mcp.exa.ai/mcp?tools=web_search_exa,web_search_advanced_exa"
