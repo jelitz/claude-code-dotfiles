@@ -148,7 +148,7 @@
     "pyright-lsp@claude-plugins-official": true,
     "firecrawl@anthropic-plugin-directory": true,
     "jelly-harness@jelly-harness": true,
-    "workflow-latency@workflow-latency": true
+    "workflow-latency@workflow-latency": false
   },
   "extraKnownMarketplaces": {
     "dadeumi": {

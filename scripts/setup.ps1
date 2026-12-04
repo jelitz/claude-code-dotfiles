@@ -77,7 +77,7 @@ if (Test-Path "$ClaudeDir\skills\dadeumi") {
 
 if (Test-Path "$ConfigDir\agents") {
     Copy-Item "$ConfigDir\agents\*" "$ClaudeDir\agents\" -Recurse -Force
-    Write-Host "  ✓ agents\ → $ClaudeDir\agents (직접 관리 adversarial-reviewer 1종 + pup 제공 Datadog 도메인 48종)" -ForegroundColor Green
+    Write-Host "  ✓ agents\ → $ClaudeDir\agents (pup 제공 Datadog 도메인 48종)" -ForegroundColor Green
 }
 
 # hooks (config\scripts\hooks, config\scripts\lib → ~\.claude\scripts\)

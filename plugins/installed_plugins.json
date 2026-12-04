@@ -160,7 +160,7 @@
       "marketplace": "jelly-harness",
       "name": "jelly-harness",
       "enabled": true,
-      "description": "superpowers 개인 포크(jelitz/jelly-harness) — 브레인스토밍·계획을 SDD 문서 절차로 바꿨고 TDD·디버깅·코드 리뷰 스킬은 upstream 그대로. 스킬 접두어는 superpowers:, CLAUDE.md '하네스 우선순위' 절이 우선"
+      "description": "superpowers 개인 포크(jelitz/jelly-harness) — 브레인스토밍·계획을 SDD 문서 절차로 바꿨고 TDD·디버깅·코드 리뷰 스킬은 upstream 그대로. 스킬 접두어는 superpowers:"
     }
   ]
 }

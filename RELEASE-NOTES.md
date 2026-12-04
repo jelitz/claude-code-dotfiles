@@ -2,6 +2,26 @@
 
 버전은 스냅샷 날짜(`vYYYY.MM.DD`)입니다. 같은 날 두 번째 릴리스부터는 `.2`, `.3`을 붙입니다.
 
+## v2026.12.05.2 (2026-12-05)
+
+개발 절차 규칙을 jelly-harness를 만들 때 정리한 기준에 맞췄습니다. v2026.12.05에서는 「하네스 우선순위」 절을 남긴 채 내용만 줄였습니다. 그런데 이 절은 CLAUDE.md가 superpowers 스킬보다 우선한다고 정하고 있어 jelly-harness를 기준으로 삼는다는 방향과 맞지 않았습니다. 기획은 포크의 `brainstorming`·`writing-plans`와 `writing-sdd-blueprints`가 맡고 구현·리뷰·디버깅은 superpowers 스킬이 맡습니다.
+
+### CLAUDE.md
+
+- **「하네스 우선순위」 절을 지웠습니다.** 「기획 문서 (SDD)」 절에서도 구현 경로를 그 절에 맡기던 문장을 뺐습니다.
+- **「서브에이전트 위임」을 "위임 수단은 과업을 보고 고른다" 한 줄로 줄였습니다.** 포크의 `writing-plans`는 실행 수단을 사용자 지시에 맡기는데 그 지시가 이 줄입니다. Workflow 제안 기준, 모델·effort 생략 시 동작, 위임 프롬프트 작성법, 긴 명령 처리, 검증 루프 규칙은 함께 지웠습니다.
+- **「보고와 커뮤니케이션」에 한국어 보고 줄을 넣었습니다.** 사용자가 읽는 글은 진행 문구까지 한국어로 쓰고, 영어는 위임 프롬프트·코드·커밋·원문 인용에만 씁니다.
+
+### 스킬·에이전트·플러그인
+
+- **`adversarial-reviewer` 에이전트를 지웠습니다.** 리뷰는 `superpowers:requesting-code-review`가 맡습니다.
+- **`writing-sdd-blueprints`가 `tasks.md`를 `superpowers:writing-plans`로 쓰게 했습니다.** 과제 제목은 `### Task N: 이름`이고 완료하면 제목 끝에 ✅를 붙입니다. superpowers 대응표는 지웠습니다.
+- **`workflow-latency`를 껐습니다.** 제거하지는 않았습니다. 다시 쓰려면 `claude plugin enable workflow-latency@workflow-latency`를 실행합니다.
+
+### README
+
+- **버전 배지를 v2026.12.05.2로 올리고 플러그인 표, 에이전트 수, `writing-sdd-blueprints` 설명을 위 내용에 맞췄습니다.**
+
 ## v2026.12.05 (2026-12-05)
 
 superpowers 플러그인을 개인 포크인 jelly-harness로 바꿨습니다. jelly-harness는 obra/superpowers 7.0.2를 바탕으로 brainstorming과 writing-plans 두 스킬만 SDD 문서 절차에 맞게 고친 것입니다. 플러그인 내부 이름이 `superpowers` 그대로라서 스킬은 지금처럼 `superpowers:brainstorming` 같은 이름으로 부릅니다.

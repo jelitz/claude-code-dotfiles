@@ -1,6 +1,6 @@
 # claude-code-dotfiles
 
-[![version](https://img.shields.io/badge/version-v2026.12.05-blue)](https://github.com/jelitz/claude-code-dotfiles/releases)
+[![version](https://img.shields.io/badge/version-v2026.12.05.2-blue)](https://github.com/jelitz/claude-code-dotfiles/releases)
 ![Claude Code](https://img.shields.io/badge/Claude_Code-2.1.322-d97757)
 ![platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20WSL-555)
 ![license](https://img.shields.io/badge/license-MIT-green)
@@ -157,7 +157,7 @@ claude-code-dotfiles/
 │   ├── settings.local.json.template     #   머신별 로컬 설정 템플릿
 │   ├── CLAUDE.md                        #   전역 AI 지시사항
 │   ├── statusline-bash.sh               #   커스텀 2줄 statusline
-│   ├── agents/                          #   서브에이전트 49종 (직접 관리 adversarial-reviewer 1 + pup Datadog 48)
+│   ├── agents/                          #   서브에이전트 48종 (pup Datadog 48)
 │   ├── skills/                          #   스킬 19종 (직접 관리 7 + pup dd-* 11 + Aside 1)
 │   │   ├── aside-browser/               #   Aside CLI 설치 시 자동 생성 (벤더 파일)
 │   │   ├── browser-automation/
@@ -214,7 +214,7 @@ pup auth status     # 인증 상태 확인
 
 #### Claude Code 스킬·에이전트 설치
 
-pup 바이너리는 Claude Code용 스킬·에이전트를 자체 내장하고 있어, 별도 마켓플레이스 등록 없이 아래 한 줄로 설치됩니다. 이 저장소의 `config/skills/dd-*` (11종)와 `config/agents/` 중 `adversarial-reviewer.md` 를 뺀 48종이 이 명령의 결과물이며, `cp -r config/skills/*`·`cp -r config/agents/*` 로 그대로 복원할 수 있습니다.
+pup 바이너리는 Claude Code용 스킬·에이전트를 자체 내장하고 있어, 별도 마켓플레이스 등록 없이 아래 한 줄로 설치됩니다. 이 저장소의 `config/skills/dd-*` (11종)와 `config/agents/` 48종이 이 명령의 결과물이며, `cp -r config/skills/*`·`cp -r config/agents/*` 로 그대로 복원할 수 있습니다.
 
 ```bash
 pup skills install claude   # ~/.claude/skills/dd-*, ~/.claude/agents/*.md 설치
@@ -227,14 +227,13 @@ pup 버전을 올린 뒤 같은 명령을 다시 실행하면 스킬·에이전�
 </details>
 
 <details open>
-<summary><b>🔌 플러그인 — 활성 14종 / 비활성 11종</b></summary>
+<summary><b>🔌 플러그인 — 활성 13종 / 비활성 12종</b></summary>
 
 #### 활성 (`enabled: true`)
 
 | 플러그인 | 마켓플레이스 | 설명 |
 |---|---|---|
 | [`dadeumi`](https://github.com/jelitz/dadeumi-korean-writing) | dadeumi | 남이 읽을 글을 쓰기 전에 거치는 흐름(문서 유형 → 정보 구조 → AI 말투 제거 → 문장 다듬기). setup의 설치 명령이 아니라 `settings.json`의 `extraKnownMarketplaces`(autoUpdate)로 세션 시작 시 설치됨(새 PC는 셋째 세션부터 사용 가능). 스킬 이름 `dadeumi:dadeumi` |
-| [`workflow-latency`](https://github.com/jelitz/workflow-latency) | workflow-latency | Workflow 스크립트를 쓰기 전에 보는 지연 방지 체크리스트(실행 방식·슬라이스·긴 명령·검증 루프). 글로벌 CLAUDE.md 「서브에이전트 위임」 끝 항목이 `workflow-authoring`과 함께 호출하도록 지시 |
 | [`codex`](https://github.com/openai/codex-plugin-cc) | openai-codex | OpenAI Codex 서브에이전트 (rescue, setup). **job은 항상 `--background` 로 실행** (CLAUDE.md 참고) |
 | [`context7`](https://github.com/upstash/context7) | claude-plugins-official | 라이브러리/프레임워크 최신 문서 실시간 조회 (MCP, by Upstash) |
 | [`playwright`](https://github.com/microsoft/playwright-mcp) | claude-plugins-official | Playwright 브라우저 자동화 — claude-in-chrome 과 병행 상시 활성화 |
@@ -246,12 +245,13 @@ pup 버전을 올린 뒤 같은 명령을 다시 실행하면 스킬·에이전�
 | [`typescript-lsp`](https://github.com/anthropics/claude-plugins-official) | claude-plugins-official | TypeScript 언어 서버(LSP) 연동 — 정의 이동·진단 |
 | [`pyright-lsp`](https://github.com/anthropics/claude-plugins-official) | claude-plugins-official | Python(pyright) 언어 서버(LSP) 연동 — 정의 이동·타입 진단 |
 | [`firecrawl`](https://docs.firecrawl.dev/sdks/cli) | anthropic-plugin-directory | Firecrawl CLI 기반 스크랩·크롤·검색 스킬. `web-research` 스킬에서 JS 렌더링·차단 페이지를 맡는 2순위 도구. Firecrawl CLI 설치와 로그인이 필요(전제 조건 참고) |
-| [`jelly-harness`](https://github.com/jelitz/jelly-harness) | jelly-harness | superpowers 개인 포크. 브레인스토밍·계획을 SDD 문서 절차(requirements → design → tasks)로 바꿨고 TDD·디버깅·코드 리뷰 스킬은 upstream 그대로. 스킬 이름은 `superpowers:` 그대로이고 이 스킬들과 CLAUDE.md가 어긋나면 CLAUDE.md의 "하네스 우선순위" 절을 따름 |
+| [`jelly-harness`](https://github.com/jelitz/jelly-harness) | jelly-harness | superpowers 개인 포크. 브레인스토밍·계획을 SDD 문서 절차(requirements → design → tasks)로 바꿨고 TDD·디버깅·코드 리뷰 스킬은 upstream 그대로. 스킬 이름은 `superpowers:` 그대로. 기획은 포크의 brainstorming·writing-plans와 `writing-sdd-blueprints`가, 구현·리뷰·디버깅은 superpowers 스킬이 맡음 |
 
 #### 설치되어 있지만 비활성 (`enabled: false`)
 
 | 플러그인 | 마켓플레이스 | 비활성 사유 |
 |---|---|---|
+| [`workflow-latency`](https://github.com/jelitz/workflow-latency) | workflow-latency | Workflow 스크립트를 쓰기 전에 보는 지연 방지 체크리스트 — v2026.12.05.2에서 끔. 다시 쓰려면 `claude plugin enable workflow-latency@workflow-latency` |
 | [`ralph-loop`](https://github.com/anthropics/claude-plugins-official) | claude-plugins-official | Ralph Loop 반복 실행 워크플로 — 현재 꺼둠 |
 | [`frontend-design`](https://github.com/anthropics/claude-plugins-official) | claude-plugins-official | document-skills의 frontend-design과 중복 |
 | [`example-skills`](https://github.com/anthropics/skills) | anthropic-agent-skills | Anthropic 예제 스킬 모음 — 현재 꺼둠 |
@@ -281,7 +281,7 @@ pup 버전을 올린 뒤 같은 명령을 다시 실행하면 스킬·에이전�
 | `web-research` | 웹 검색·fetch 도구 선택표 — 상황별로 Exa·Firecrawl·WebSearch/WebFetch·insane-search 중 무엇을 쓸지와, 틀리기 쉬운 기본값(Exa fetch 3,000자 제한, Firecrawl 2일 캐시 등)만 담음. 명령 상세는 각 도구 스키마와 firecrawl 플러그인 스킬에 맡김 |
 | `browser-automation` | 브라우저 자동화 도구 3종(Aside CLI·claude-in-chrome·Playwright MCP) 선택 기준과 도구별 함정·우회법, 실측 근거는 `evidence.md` (CLAUDE.md에서 이관). Aside 설치 시 자동 생성되는 `aside-browser` 스킬과 함께 동작 |
 | `web-ux-sweep` | 실행 중인 웹 앱을 직접 눌러 보며 UX·동작 결함(누른 항목과 열린 화면이 다름, 화면마다 값이 다름, 새로고침하면 선택이 사라짐 등)을 찾는 읽기 전용 감사. 결함 렌즈·제외 목록·증거 규칙만 더하고, `dogfood`(agent-browser)나 `ux-audit`(jezweb/claude-skills) 스킬이 설치돼 있으면 그쪽에 위임하며 없으면 `browser-automation` 기준으로 직접 수행한다. 코드 수정·자동 수정은 하지 않는다 |
-| `writing-sdd-blueprints` | 큰 기능의 기획 문서 레이아웃(Kiro 스타일 SDD) — `docs/steering/` 3개와 `docs/specs/{feature}/`의 requirements → design → tasks → implemented, EARS 승인기준, 단계별 승인 게이트, superpowers(jelly-harness 포크) 산출물과의 대응표, `### Task N:` 과제 제목 형식, 에픽 분할용 roadmap.md 관례. 글로벌 CLAUDE.md의 SDD 절을 `sdd` 스킬로 옮긴 것(v2026.10.11.4)을 v2026.10.12에서 이 이름으로 바꾸고 github/spec-kit 비교로 Assumptions·Complexity Tracking·추가 전용 tasks·roadmap을 보강 |
+| `writing-sdd-blueprints` | 큰 기능의 기획 문서 레이아웃(Kiro 스타일 SDD) — `docs/steering/` 3개와 `docs/specs/{feature}/`의 requirements → design → tasks → implemented, EARS 승인기준, 단계별 승인 게이트, `tasks.md`는 `superpowers:writing-plans`로 작성(`### Task N:` 제목), 에픽 분할용 roadmap.md 관례. 글로벌 CLAUDE.md의 SDD 절을 `sdd` 스킬로 옮긴 것(v2026.10.11.4)을 v2026.10.12에서 이 이름으로 바꾸고 github/spec-kit 비교로 Assumptions·Complexity Tracking·추가 전용 tasks·roadmap을 보강 |
 
 `dadeumi`(남이 읽을 글을 쓰기 전에 거치는 흐름 — 문서 유형 → 정보 구조 → AI 말투 제거 → 문장 다듬기)는 v2026.10.14부터 이 목록에 없습니다. 플러그인 `dadeumi@dadeumi`로 설치합니다. 마켓플레이스 [jelitz/dadeumi-korean-writing](https://github.com/jelitz/dadeumi-korean-writing)이 `settings.json`의 `extraKnownMarketplaces`에 `autoUpdate: true`로 등록돼 있어 세션을 시작할 때 자동으로 받습니다. 새 PC에서는 첫 세션이 마켓플레이스를 등록하고 둘째 세션이 플러그인을 설치하므로 셋째 세션부터 쓸 수 있습니다(2026-10-14 headless 세션으로 확인). 스킬 이름은 `dadeumi:dadeumi`가 되고 `dadeumi-gate` 훅은 이 이름도 인식합니다. 예전 setup이 복사해 둔 `~/.claude/skills/dadeumi/`가 남아 있으면 스킬이 두 벌로 잡히므로 setup 스크립트가 그 경로 하나만 지우고 지운 경로를 출력합니다. setup 스크립트가 파일을 지우는 단계는 이것 하나뿐입니다.
 
@@ -289,7 +289,7 @@ Exa 기반 3종은 [Exa](https://exa.ai) MCP(`https://mcp.exa.ai/mcp`)를 사용
 
 > 이전 스냅샷에 있던 디자인 스킬 5종(`designing-premium-web-ui`, `design-taste-frontend`, `high-end-visual-design`, `redesign-existing-projects`, `stitch-design-taste`)은 현재 PC 설정에 없어 저장소에서도 제거했습니다.
 
-직접 관리하는 서브에이전트는 `config/agents/adversarial-reviewer.md` 하나입니다. PR을 열기 전 diff를 새 컨텍스트에서 적대적으로 검토하며, 언제 쓰는지는 CLAUDE.md의 "서브에이전트 위임" 절에 있습니다.
+직접 관리하는 서브에이전트는 없습니다. `adversarial-reviewer`는 v2026.12.05.2에서 지웠고 리뷰는 `superpowers:requesting-code-review`가 맡습니다.
 
 </details>
 
@@ -323,7 +323,7 @@ Exa 기반 3종은 [Exa](https://exa.ai) MCP(`https://mcp.exa.ai/mcp`)를 사용
 | `dd-unblock-pr` | 실패한 PR CI 파이프라인 원인 분류(flaky/infra/regression) |
 | `dd-triage-flaky-test` | 특정 flaky 테스트 히스토리·원인·조치 추천 |
 
-에이전트 48종은 모니터링·대시보드·시큐리티·인시던트·비용 관리 등 Datadog 도메인별로 세분화되어 있습니다 — 전체 목록은 `config/agents/`(`adversarial-reviewer.md` 제외)를 참고하거나 `pup skills list --type=agent` 로 확인.
+에이전트 48종은 모니터링·대시보드·시큐리티·인시던트·비용 관리 등 Datadog 도메인별로 세분화되어 있습니다 — 전체 목록은 `config/agents/`를 참고하거나 `pup skills list --type=agent` 로 확인.
 
 </details>
 

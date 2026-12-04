@@ -1,11 +1,11 @@
 ---
 name: writing-sdd-blueprints
-description: Use when a feature is big enough to need a spec before code — writing or updating requirements.md, design.md, tasks.md, implemented.md under docs/specs/{feature}/, or docs/steering/ context files (Kiro-style spec-driven development). Also use when superpowers brainstorming or writing-plans produces a design document or plan and it has to be saved in this layout.
+description: Use when a feature is big enough to need a spec before code — writing or updating requirements.md, design.md, tasks.md, implemented.md under docs/specs/{feature}/, or docs/steering/ context files (Kiro-style spec-driven development).
 ---
 
 # SDD (Kiro 스타일 기획 문서)
 
-프로젝트 `./CLAUDE.md`가 자체 문서 컨벤션을 명시하면 그것을 따른다. 없으면 이 레이아웃이 기본값이다. 적용 시점은 글로벌 CLAUDE.md의 "큰 기능" 기준과 같다 — brainstorming의 project 판정과 동일하고, quick·small 변경에는 문서를 만들지 않는다.
+프로젝트 `./CLAUDE.md`가 자체 문서 컨벤션을 명시하면 그것을 따른다. 없으면 이 레이아웃이 기본값이다. 적용 시점은 글로벌 CLAUDE.md의 "큰 기능" 기준과 같다 — 작은 변경에는 문서를 만들지 않는다.
 
 ## 파일 레이아웃
 
@@ -23,7 +23,7 @@ description: Use when a feature is big enough to need a spec before code — wri
 |---|---|
 | `requirements.md` | 요구사항 · 승인기준 · 범위 외(out of scope) · E2E 검증 절차. 통과/실패를 판정하는 명령까지 적는다. 가능하면 EARS 표기: "WHEN ~ THEN 시스템은 ~해야 한다". 끝에 **Assumptions** 절: 사용자가 정하지 않아 합리적 기본값으로 채운 항목과 그 근거, 아직 못 정한 항목은 `[미확정: 질문]`으로 표시 |
 | `design.md` | 아키텍처 · 시퀀스 · 인터페이스. 단순한 길(프레임워크 직접 사용, 모델 표현 하나, 추상화 없음)을 벗어나는 결정이 있으면 **Complexity Tracking** 표(결정 · 왜 필요한가 · 더 단순한 대안을 버린 이유) |
-| `tasks.md` | 체크리스트 ✅/⬜ · 의존관계. 과제 제목은 `### Task N: 이름` 형식으로 쓰고 끝나면 제목 끝에 ✅를 붙인다 — superpowers 실행 스킬은 이 형식만 과제로 읽고 `T1` 같은 표기는 읽지 못한다. 추가 전용: 완료된 과제는 고치거나 지우지 않고, 구현 뒤 드러난 남은 일은 끝에 새 절로 덧붙인다 |
+| `tasks.md` | `superpowers:writing-plans` 스킬을 호출해 쓴다. 계획 형식은 그 스킬이 정한다. 과제 제목은 `### Task N: 이름`이고 의존 관계는 제목이나 본문에 적는다. 완료하면 제목 끝에 ✅를 붙인다. 추가 전용: 완료된 과제는 고치거나 지우지 않고, 구현 뒤 드러난 남은 일은 끝에 새 절로 덧붙인다 |
 | `implemented.md` | 설계 결정(명세가 모호해 내린 선택) · 의도적 편차와 이유 · 트레이드오프 · 미결 질문 |
 
 유지 모델은 flow-back이다. 통찰이 생긴 산출물(코드·tasks·design·requirements 어디든)에서 먼저 고치고, 같은 변경으로 나머지 문서를 맞춘다. 더 이상 신뢰하지 않는 문장을 남겨 두지 않는다.
@@ -42,20 +42,9 @@ ID는 스펙이 참조한 뒤로 바꾸지 않는다. 범위가 바뀌면 로드
 ## 절차와 게이트
 
 1. 인터뷰 결과가 `requirements.md`의 출발점이다. 인터뷰는 내장 질문 도구로 묶어서 하고, 코드베이스 탐색은 허락을 구하지 않고 먼저 한다.
-2. `requirements.md` → `design.md` → `tasks.md` 순서로 쓰고 각 단계 전환 전 사용자 승인을 받는다.
-3. `tasks.md` 승인 뒤 구현은 새 컨텍스트에서 시작한다 — 사용자에게 `/clear` 후 스펙 경로로 재개를 제안한다. 탐색·인터뷰 잔재로 오염된 컨텍스트를 피하기 위함이지 토큰 절약이 아니다. 재개한 세션의 구현 경로는 글로벌 CLAUDE.md 「하네스 우선순위」의 구현 경로 규칙을 따른다.
+2. `requirements.md` → `design.md` → `tasks.md` 순서로 쓰고 각 단계 전환 전 사용자 승인을 받는다. `tasks.md`는 직접 쓰지 않고 `superpowers:writing-plans` 스킬을 호출해 쓴다.
+3. `tasks.md` 승인 뒤 구현은 새 컨텍스트에서 시작한다 — 사용자에게 `/clear` 후 스펙 경로로 재개를 제안한다. 탐색·인터뷰 잔재로 오염된 컨텍스트를 피하기 위함이지 토큰 절약이 아니다.
 4. 코드 변경마다 `tasks.md`·`implemented.md`를 동기화한다. PR 전 코드·테스트·문서 일치를 확인하고, 불일치는 동일 PR 또는 별도 `docs:` 커밋으로 맞춘다.
-
-## superpowers(jelly-harness 포크)와의 대응
-
-superpowers는 개인 포크 jelly-harness(`~/jelly-harness`)로 설치돼 있다. 포크의 brainstorming은 크기를 정해 큰 기능을 이 스킬로 넘기고, writing-plans는 `tasks.md`에 저장하며 실행 방식을 묻지 않고 `/clear`를 제안한다. 아래는 포크가 담지 않은 대응만 적는다.
-
-| superpowers 산출물 | 이 레이아웃에서의 위치 |
-|---|---|
-| writing-plans 계획 머리의 「구현 안내」 줄 | 그대로 둔다. 구현 경로는 글로벌 CLAUDE.md 「하네스 우선순위」 구현 경로 규칙이 정한다 |
-| writing-plans Self-Review(스펙 커버리지 · 단계 스캔 · 타입 일관성 · Review Focus · 비율) | `tasks.md` 승인 전 정합성 점검을 대신한다 — 별도 analyze 단계를 두지 않는다 |
-| subagent-driven-development 최종 코드 리뷰 또는 Workflow의 최종 리뷰 단계(브랜치 전체 diff 대상 적대적 verify) | PR 전 적대적 리뷰를 대신한다 — adversarial-reviewer를 또 돌리지 않는다. 인라인 실행(executing-plans)으로 구현했을 때만 adversarial-reviewer를 1회 돌린다 |
-| `docs/superpowers/specs/`, `docs/superpowers/plans/` 기본 경로 | 쓰지 않는다. 위 `docs/specs/{feature-name}/`가 사용자 선호 경로다 |
 
 ## 예시 (requirements.md 승인기준 한 줄)
 

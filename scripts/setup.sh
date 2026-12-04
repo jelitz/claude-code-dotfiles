@@ -106,7 +106,7 @@ fi
 
 if [ -d "$CONFIG_DIR/agents" ]; then
   cp -r "$CONFIG_DIR/agents/"* "$CLAUDE_DIR/agents/"
-  echo "  ✓ agents/ → $CLAUDE_DIR/agents (직접 관리 adversarial-reviewer 1종 + pup 제공 Datadog 도메인 48종)"
+  echo "  ✓ agents/ → $CLAUDE_DIR/agents (pup 제공 Datadog 도메인 48종)"
 fi
 
 # hooks (config/scripts/hooks, config/scripts/lib → ~/.claude/scripts/)
