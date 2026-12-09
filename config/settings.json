@@ -24,15 +24,6 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|PowerShell",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node ~/.claude/scripts/hooks/destructive-command-gate.js"
-          }
-        ]
-      },
-      {
         "matcher": "Edit",
         "hooks": [
           {

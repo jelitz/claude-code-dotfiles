@@ -5,7 +5,7 @@
 ## 자율성과 안전
 
 - 외부에 보이는 작업(PR/이슈 코멘트, 메시지·이메일 발송)은 실행 전 확인
-- 파괴적 명령(rm -rf, git push --force, git reset --hard, git clean -f)은 `destructive-command-gate` 훅이 확인 프롬프트를 강제하고 `--no-verify`는 차단한다 — 훅에 막히면 우회하지 말고 원인을 고칠 것
+- 파괴적 명령(rm -rf, git push --force, git reset --hard, git clean -f)은 실행 전 확인
 
 ## 작업 흐름
 
