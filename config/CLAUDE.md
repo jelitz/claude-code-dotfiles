@@ -1,64 +1,64 @@
-# CLAUDE.md — User Global
+# 개인 공통 지침
 
-모든 프로젝트에 공통 적용되는 개인 원칙. 프로젝트 고유 규칙은 해당 repo의 `./CLAUDE.md`에 둠.
+모든 프로젝트에 적용한다. 프로젝트 `CLAUDE.md`와 다르면 프로젝트를 따른다.
 
-## 자율성과 안전
+## 작업 방식
 
-- 외부에 보이는 작업(PR/이슈 코멘트, 메시지·이메일 발송)은 실행 전 확인
-- 파괴적 명령(rm -rf, git push --force, git reset --hard, git clean -f)은 실행 전 확인
+- 한 문장으로 설명되는 수정은 바로 한다. 그보다 크면 계획을 짧게 먼저 보인다
+- 요구사항이나 설계부터 정해야 하는 일은 코드나 스펙을 쓰기 전에 `/kiroto-discovery <아이디어>`를 제안한다. 이 명령과 `/kiroto-impl`은 사용자만 실행할 수 있다
+- `docs/steering/`이 있으면 코드를 바꾸기 전에 그 안의 `product.md`, `tech.md`, `structure.md`를 읽는다. 나머지 스티어링 문서는 작업과 관련 있을 때만 읽는다
+- 요청한 범위만 바꾼다. 요청하지 않은 기능·리팩토링·추상화가 필요해 보이면 제안만 한다
+- 메시지·메일 발송, PR·이슈 댓글처럼 다른 사람에게 보이는 작업은 실행 전에 확인받는다
 
-## 작업 흐름
+## 보고
 
-- diff를 한 문장으로 설명할 수 있으면 계획 생략. 그 이상이면 계획을 먼저 보인다
-- 요청된 범위에서 요청된 것을 전달. 해석 차이가 결과물을 실질적으로 바꿀 때만 확인 질문. 작업 전체를 완료한 뒤에만 완료 보고
-- 과잉 엔지니어링 방지: 요청 없는 기능 추가·리팩토링·추상화 금지, 일회성 작업에 헬퍼 불필요, 발생할 수 없는 시나리오용 에러 처리·검증 금지 — 검증은 시스템 경계(사용자 입력, 외부 API)에서만
-- 동일 접근 2회 실패 시 중단하고 재판단 — 현재 목표·관련 파일·실패한 명령과 출력만 갖고 새 컨텍스트에서 재시작
-- 큰 기능은 구현 전 인터뷰(내장 질문 도구)로 스펙 확정 — 명백한 질문은 피하고, 사용자가 고려하지 않았을 어려운 부분을 파고들 것
-- 대규모·위험 변경 전 git 체크포인트 확보 — /rewind 체크포인트는 Bash로 일어난 변경을 추적하지 못함
+- 사용자가 읽는 글은 한국어로 쓴다. 도구 호출 사이의 짧은 문구와 백그라운드 작업 뒤의 보고도 포함한다. 서브에이전트 프롬프트, 식별자, 커밋 메시지는 영어로 써도 된다
+- 완전한 문장으로 쓰고, 작업 중에 만든 약어·라벨·화살표 표기는 풀어 쓴다
+- 실행해서 확인한 것만 완료라고 쓴다. 실패하거나 건너뛴 확인은 그대로 적는다
+- 근거가 있는 내용은 출처를 밝히고, 추측에는 `[제안]`을 붙인다
 
-## 기획 문서 (SDD)
+## 다른 사람이 읽을 글
 
-- 큰 기능(위 인터뷰 기준)은 `writing-sdd-blueprints` 스킬을 호출해 `docs/specs/{feature-name}/`에 requirements → design → tasks를 쓰고 각 단계 전환 전 사용자 승인을 받는다. 프로젝트 `./CLAUDE.md`가 자체 문서 컨벤션을 명시하면 그것이 우선
-- `tasks.md` 승인 뒤 구현은 새 컨텍스트에서 시작한다 — `/clear` 후 스펙 경로로 재개를 제안. 코드 변경마다 `tasks.md`·`implemented.md` 동기화
+- 사용자가 아닌 사람이 읽을 글은 초안을 쓰기 직전에 `dadeumi` 스킬을 부르고, 유형·독자·목표와 목차를 먼저 보인 뒤 초안을 쓴다. README도 포함하며, 글의 길이나 올리는 도구는 상관없다
+- 커밋 메시지와 코드 주석은 제외한다. GitHub PR·이슈의 제목과 본문은 스킬 없이 AI 말투와 모호한 표현만 고친다
 
-## 보고와 커뮤니케이션
+## 이 PC의 도구
 
-- 진행·완료 보고 전 각 주장을 이번 세션의 실제 도구 결과와 대조 — 증거를 가리킬 수 있는 것만 보고하고, 미검증·실패·건너뛴 단계는 사실대로 명시
-- 오래 지켜보지 않은 세션의 최종 보고는 재정립 방식으로: 작업 중 쓰던 속기·화살표 체인·임의 라벨을 버리고 완전한 문장으로, 식별자는 평이한 설명과 함께
-- 검증된 근거 기반 내용과 추측을 구분 표기 — 추측은 `[제안]` prefix, 근거는 출처 명시
-- 사용자가 읽는 글은 한국어로 쓴다 — 도구 호출 사이의 짧은 진행 문구와 백그라운드 작업 알림 뒤의 보고도 포함한다. 영어는 사용자가 아닌 독자가 읽는 글(서브에이전트 위임 프롬프트, 코드·식별자, 커밋)과 원문 인용에만 허용한다
+- Google Workspace는 `gws`, GitHub는 `gh` CLI를 MCP나 브라우저보다 먼저 쓴다
+- `gh` 기본 계정은 `jelitz`가 아니다. `jelitz/*` 레포에는 `GH_TOKEN=$(gh auth token --user jelitz)`를 붙여 개인 계정으로 실행한다
+- 웹 검색과 페이지 읽기는 Exa MCP를 먼저 쓰고, 안 되면 Firecrawl, insane-search, 브라우저 순서로 바꾼다
+- AWS 자격증명 오류가 나면 사용자에게 넘기지 말고 바로 `aws-token` 스킬로 갱신한 뒤 실패한 호출을 다시 실행한다. `aws-core:signing-in-to-aws`는 이 PC의 계정 구성을 모르므로 쓰지 않는다
+- 커밋되는 Python 코드의 텍스트 입출력에는 `encoding="utf-8"`을 적는다. 이 PC는 UTF-8이 전역 설정이라 빠뜨려도 드러나지 않지만 팀원 PC와 CI는 cp949가 기본이다
+- `python -I`는 이 전역 설정을 무시하므로 `python -I -X utf8`로 실행한다
 
-## 남이 읽을 글
+<!-- BEGIN AWS Agent Toolkit rules -->
+# AWS Guidance
 
-- 사용자 본인이 아닌 사람이 읽게 될 글은 초안을 쓰기 직전에 `dadeumi` skill을 호출하고, 유형·독자·목표와 목차(skill의 구조 확인 메시지)를 먼저 보인 뒤 초안을 쓴다. 호출만 하고 이 메시지가 없으면 흐름을 거치지 않은 것이다. 기준은 독자다 — 어떤 도구·경로로 나가는지, Claude가 직접 올리는지 사용자가 가져다 쓰는지, 길이가 얼마인지는 기준이 아니다
-- 예외: 커밋 메시지·코드 주석은 대상이 아니다. PR·이슈의 제목과 본문은 skill을 호출하지 않고 AI 말투와 모호한 표현만 훑어 고친다
+- Where these AWS rules conflict with the project's own instructions, the
+  project's instructions take precedence.
+- Prefer the AWS MCP Server for AWS interactions when it is connected with
+  a profile for the account you are working in — it provides sandboxed
+  execution, observability, and audit logging. Otherwise, use the AWS CLI
+  directly.
+- Before starting a task, check whether a relevant AWS skill is available.
+  Load the skill with `retrieve_skill` and prefer its guidance over
+  general knowledge.
+- When uncertain about specific AWS details (API parameters, permissions,
+  limits, error codes), verify against documentation rather than guessing.
+  State uncertainty explicitly if you cannot confirm.
+- When creating infrastructure, prefer infrastructure-as-code (AWS CDK or
+  CloudFormation) over direct CLI commands.
+- When working with infrastructure, follow AWS Well-Architected Framework
+  principles.
+- Do not use em dashes in AWS resource names or descriptions. Use
+  hyphens instead.
 
-## 서브에이전트 위임
+## Secret Safety
 
-- 위임 수단은 과업을 보고 고른다 — 누가 조율하는가, 작업자끼리 주고받아야 하는가, 같은 파일을 건드리는가. 위임에는 비용이 든다(에이전트마다 맥락을 새로 쌓고, 그 보고를 메인 루프가 다시 읽는다). 그래서 독립적이고 덩치가 있는 작업만 맡기고, 에이전트 수와 검증 단계는 과업 크기에 맞춘다. 맡긴 뒤에는 기다리지 않고 그 결과에 의존하지 않는 일을 계속한다
-
-## 지식 관리
-
-- 동일 유형 작업을 반복하거나 시행착오 끝에 패턴을 확립하면 skill 자산화(또는 memory 저장) 제안
-
-## Environment
-
-- Python + Windows 한글: 텍스트 I/O(open·read_text·write_text·sqlite)에 encoding="utf-8" 명시 — 팀원 PC·CI는 cp949 기본. 이 머신은 settings.json `env`와 Windows 사용자 환경변수로 UTF-8이 전역 설정돼 있어 로컬 실행에서는 누락이 드러나지 않으므로, 커밋되는 코드에는 그대로 명시한다. `py-encoding-check` 훅이 편집 직후 누락을 알려줌
-- `python -I`(다운로드 파일 처리 시 하네스가 요구)는 PYTHON* 환경변수를 전부 무시해 위 전역 UTF-8 설정이 꺼지고 cp949로 돌아간다 — encoding 미지정 open()은 UTF-8 파일에서 UnicodeDecodeError, stdout의 한글은 깨져 돌아오고 KS X 1001 밖 문자(이모지·— 등)는 UnicodeEncodeError. `-I`를 쓸 때는 `python -I -X utf8`로 호출한다
-
-## 도구
-
-- 설치된 전용 CLI가 있으면 MCP·브라우저 자동화보다 우선 — 새 서비스를 다루기 전 해당 CLI 설치 여부부터 확인
-- Google Workspace: `gws` CLI
-- GitHub: issue / PR / release / API 조회는 `gh` CLI 우선
-- 브라우저 자동화: 서비스 전용 CLI(gws·gh 등)가 없거나 안 될 때만. Aside·claude-in-chrome·Playwright MCP 중 선택 기준과 도구별 주의점은 `browser-automation` skill 참조
-- codex plugin: job은 `--background`로 실행하고 status 폴링으로 결과 수거 — foreground는 무한 hang 가능. hang 시 `--fresh` + 좁은 프롬프트로 새 Agent 실행, plugin 경로가 계속 실패하면 `codex exec --sandbox read-only ... | tee <log>`를 Bash `run_in_background`로 직접 호출
-- 라이브러리·프레임워크의 API·버전별 문서는 context7 MCP(라이브러리 ID 조회 → 문서 조회) 먼저. 도구 목록에 인증 스텁만 보이면 미연결이니 `/mcp` 인증을 안내하고, 결과가 없으면 아래 웹 검색 체인으로
-- 웹 검색·fetch: Exa MCP → Firecrawl(JS·차단·사이트 단위) → insane-search → 브라우저. 도구 선택 세부는 `web-research` skill. 공식 SDK·프레임워크·플랫폼 조작은 해당 공식 CLI 우선
-- 최신성이 중요한 정보는 검색으로 확인하고 출처 링크·날짜와 함께 답변
-- 툴 호출 파라미터(JSON)의 한글 등 비ASCII 문자열은 항상 리터럴 UTF-8로 작성하고, \uXXXX 유니코드 이스케이프로 표기하지 않는다
-
-## Compaction·긴 세션
-
-- 압축(Compaction) 시 수정된 파일 목록 전체와 테스트 명령어를 항상 보존
-- 긴 작업은 진행 상황을 파일·메모리에 저장해 압축·재개 후에도 이어갈 수 있게 함
+- MUST load the `aws-secrets-manager` skill first for any secret,
+  credential, API key, token, or password task. MUST NOT call
+  `secretsmanager get-secret-value` or `batch-get-secret-value`, and MUST
+  NOT hit the Secrets Manager Agent daemon directly. MUST use
+  `{{resolve:secretsmanager:secret-id:SecretString:json-key}}` with
+  `asm-exec` so the secret resolves at runtime without entering context.
+<!-- END AWS Agent Toolkit rules -->

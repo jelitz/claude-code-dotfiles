@@ -2,6 +2,51 @@
 
 버전은 스냅샷 날짜(`vYYYY.MM.DD`)입니다. 같은 날 두 번째 릴리스부터는 `.2`, `.3`을 붙입니다.
 
+## v2026.12.16 (2026-12-16)
+
+개발 절차를 맡던 `jelly-harness` 플러그인과 `writing-sdd-blueprints` 스킬을 [kiroto](https://github.com/jelitz/kiroto) 플러그인 하나로 바꿨습니다. kiroto는 [cc-sdd](https://github.com/gotalab/cc-sdd)를 포크한 스펙 기반 개발 플러그인입니다. `/kiroto-*` 명령으로 요구사항·설계·작업 목록을 차례로 승인받고 구현과 리뷰까지 합니다. 이전 판은 같은 절차를 포크의 스킬, 개인 스킬, CLAUDE.md에 나눠 적어서 한 곳을 고치면 나머지도 맞춰야 했습니다.
+
+이전 판에서 올리는 PC는 setup 스크립트를 실행한 뒤 세 가지를 직접 해야 합니다. 스크립트는 이미 있는 CLAUDE.md를 덮어쓰지 않고 예전 스킬도 지우지 않기 때문입니다.
+
+1. CLAUDE.md를 새 파일로 바꿉니다: `cp config/CLAUDE.md ~/.claude/CLAUDE.md`. 직접 고친 내용이 있으면 먼저 백업합니다.
+2. jelly-harness를 끕니다: `claude plugin disable jelly-harness@jelly-harness`.
+3. 예전 스킬을 지웁니다: `rm -rf ~/.claude/skills/writing-sdd-blueprints`.
+
+`writing-sdd-blueprints`로 쓴 스펙이 있는 프로젝트에서는 `/kiroto-migrate`로 스펙을 kiroto 형식으로 옮깁니다.
+
+### 플러그인
+
+- **`kiroto@kiroto`를 넣었습니다.** 이 스냅샷을 만든 시점의 버전은 1.0.1입니다. GitHub 저장소가 마켓플레이스를 겸하므로 `settings.json`의 `extraKnownMarketplaces`에도 등록했습니다.
+- **`jelly-harness`를 껐습니다.** 제거하지는 않았습니다. 다시 쓰려면 `claude plugin enable jelly-harness@jelly-harness`를 실행합니다. 새 PC에서는 저장소를 클론한 폴더를 마켓플레이스로 먼저 등록해야 합니다.
+
+### CLAUDE.md
+
+- **전체를 다시 썼습니다.** AWS 블록을 빼면 64줄에서 32줄로 줄었습니다. 절은 「작업 방식」, 「보고」, 「다른 사람이 읽을 글」, 「이 PC의 도구」 네 개입니다.
+- **kiroto가 맡는 규칙을 뺐습니다.** 「기획 문서 (SDD)」와 「서브에이전트 위임」 절입니다. 대신 요구사항이나 설계부터 정해야 하는 일에는 `/kiroto-discovery`를 제안하고, `docs/steering/`이 있으면 코드를 바꾸기 전에 읽게 했습니다.
+- **Claude Code가 기본으로 하는 일과 거의 쓰지 않던 규칙을 뺐습니다.** 「Compaction·긴 세션」과 「지식 관리」 절, codex 실행 규칙입니다.
+- **AWS Agent Toolkit의 영어 규칙 블록을 넣었습니다.** 이 블록과 「이 PC의 도구」에 나오는 `aws-core` 플러그인과 `aws-token` 스킬은 이 저장소에 없습니다.
+
+### 스킬
+
+- **`writing-sdd-blueprints`를 지웠습니다.** 새 스펙은 kiroto 명령으로 씁니다.
+- **`kiroto-migrate`를 추가했습니다.** `writing-sdd-blueprints`로 쓴 스펙을 kiroto 형식으로 옮기는 스킬입니다. 구현이 끝난 스펙은 본문을 그대로 두고 `spec.json`만 만듭니다. 작업이 남은 스펙은 요구사항·설계·작업 목록 문서까지 옮깁니다. 이렇게 옮긴 스펙을 `/kiroto-impl`로 구현하는 것까지는 시험하지 않았습니다.
+
+### settings.json
+
+- **`worktree.baseRef`를 `fresh`에서 `head`로 바꿨습니다.** `fresh`는 원격 기본 브랜치에서 워크트리를 만들기 때문에 작업 중인 브랜치에만 있는 스펙과 커밋이 워크트리에 없습니다.
+
+### 훅
+
+- **`destructive-command-gate`를 지웠습니다.** 2026-12-09에 지웠지만 릴리스하지 않았던 변경입니다. 파괴적 명령은 실행 전에 확인한다는 CLAUDE.md 규칙도 이번에 빠졌습니다.
+
+### setup 스크립트
+
+- **`setup.sh`와 `setup.ps1`이 jelly-harness 대신 kiroto를 설치합니다.** jelly-harness를 클론하고 원본 superpowers를 지우던 단계도 뺐습니다. 두 스크립트는 문법 검사만 했고 실행해 보지는 않았습니다.
+
+### README
+
+- **버전 배지를 v2026.12.16으로, Claude Code 배지를 2.1.348로 올리고 플러그인 표, 스킬 표, 설정 표, 수동 설치 명령을 이번 변경에 맞췄습니다.**
+
 ## v2026.12.05.2 (2026-12-05)
 
 개발 절차 규칙을 jelly-harness를 만들 때 정리한 기준에 맞췄습니다. v2026.12.05에서는 「하네스 우선순위」 절을 남긴 채 내용만 줄였습니다. 그런데 이 절은 CLAUDE.md가 superpowers 스킬보다 우선한다고 정하고 있어 jelly-harness를 기준으로 삼는다는 방향과 맞지 않았습니다. 기획은 포크의 `brainstorming`·`writing-plans`와 `writing-sdd-blueprints`가 맡고 구현·리뷰·디버깅은 superpowers 스킬이 맡습니다.

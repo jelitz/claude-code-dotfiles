@@ -108,7 +108,7 @@
     ]
   },
   "worktree": {
-    "baseRef": "fresh"
+    "baseRef": "head"
   },
   "statusLine": {
     "type": "command",
@@ -138,10 +138,17 @@
     "typescript-lsp@claude-plugins-official": true,
     "pyright-lsp@claude-plugins-official": true,
     "firecrawl@anthropic-plugin-directory": true,
-    "jelly-harness@jelly-harness": true,
+    "kiroto@kiroto": true,
+    "jelly-harness@jelly-harness": false,
     "workflow-latency@workflow-latency": false
   },
   "extraKnownMarketplaces": {
+    "kiroto": {
+      "source": {
+        "source": "github",
+        "repo": "jelitz/kiroto"
+      }
+    },
     "dadeumi": {
       "source": {
         "source": "github",

@@ -6,7 +6,7 @@
       "marketplace": "openai-codex",
       "name": "codex",
       "enabled": true,
-      "description": "OpenAI Codex 서브에이전트 (rescue, setup). job은 항상 --background 로 실행할 것 (CLAUDE.md 참고)"
+      "description": "OpenAI Codex 서브에이전트 (rescue, setup). job은 항상 --background 로 실행할 것"
     },
     {
       "id": "context7@claude-plugins-official",
@@ -156,11 +156,18 @@
       "description": "Firecrawl CLI 기반 스크랩·크롤·검색 스킬 — JS 렌더링·차단 페이지 담당 (web-research 체인 2순위). firecrawl-cli 전역 설치와 로그인 필요"
     },
     {
+      "id": "kiroto@kiroto",
+      "marketplace": "kiroto",
+      "name": "kiroto",
+      "enabled": true,
+      "description": "스펙 기반 개발(requirements → design → tasks → 구현) 플러그인 — cc-sdd 포크. 명령은 /kiroto-*"
+    },
+    {
       "id": "jelly-harness@jelly-harness",
       "marketplace": "jelly-harness",
       "name": "jelly-harness",
-      "enabled": true,
-      "description": "superpowers 개인 포크(jelitz/jelly-harness) — 브레인스토밍·계획을 SDD 문서 절차로 바꿨고 TDD·디버깅·코드 리뷰 스킬은 upstream 그대로. 스킬 접두어는 superpowers:"
+      "enabled": false,
+      "description": "kiroto로 대체해 현재 비활성. superpowers 개인 포크(jelitz/jelly-harness) — 브레인스토밍·계획을 SDD 문서 절차로 바꿨고 TDD·디버깅·코드 리뷰 스킬은 upstream 그대로. 스킬 접두어는 superpowers:"
     }
   ]
 }
